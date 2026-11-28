@@ -1040,9 +1040,9 @@ input {
 }
 
 .ex-media img.ex-gif {
-  width: 180px;
-  height: 180px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
   object-fit: contain;
   background: #ffffff;
   border-radius: 8px;

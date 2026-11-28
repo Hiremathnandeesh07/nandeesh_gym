@@ -149,7 +149,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Lie on the floor, keep upper arms vertical, and bend only at the elbows to lower dumbbells beside your ears.",
                 homeTip: "Angle upper arms slightly back (~10°) for an extra long-head stretch.",
-                gif: "assets/gifs/0351.gif"
+                gif: "assets/gifs_hd/dumbbell_skull_crusher.gif"
               }
             ]
           },
@@ -166,7 +166,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Hinge forward with a flat back, lock your upper arm parallel to your torso, and extend your forearm fully.",
                 homeTip: "Brace your non-working hand on a chair or your knee.",
-                gif: "assets/gifs/0354.gif"
+                gif: "assets/gifs_hd/dumbbell_kickback.gif"
               }
             ]
           },
@@ -233,7 +233,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Pull shoulders straight up toward your ears, pause 1-2 seconds at the top, and lower with control.",
                 homeTip: "If your dumbbells feel light, hold the top squeeze for 2 full seconds.",
-                gif: "assets/gifs/0406.gif"
+                gif: "assets/gifs_hd/dumbbell_shrug.gif"
               }
             ]
           },
@@ -279,7 +279,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Initiate the pull from your lats and armpits rather than your triceps.",
                 homeTip: "Keep your lower back pressed gently into the mat.",
-                gif: "assets/gifs/0375.gif"
+                gif: "assets/gifs_hd/dumbbell_pullover.gif"
               }
             ]
           },
@@ -296,8 +296,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Extend opposite arm and leg slowly while keeping hips level and lower back neutral.",
                 homeTip: "Imagine balancing a glass of water on your lower back.",
-                video: "assets/videos/Superman.mp4",
-                poster: "assets/posters/Superman.jpg"
+                gif: "assets/gifs_hd/bird_dog.gif"
               },
               {
                 id: "modified-side-planks",
@@ -309,7 +308,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Stack knees or feet, lift hips into a straight line, and brace your core without sagging.",
                 homeTip: "Start from knees bent (modified) and progress to straight legs.",
-                gif: "assets/gifs/0705.gif"
+                gif: "assets/gifs_hd/side_bridge.gif"
               },
               {
                 id: "gentle-abdominal-bracing",
@@ -321,7 +320,7 @@ const SPLITS = {
                 restSec: 30,
                 cue: "Lie on your back with knees bent, gently draw your ribs down and brace your core while breathing steadily.",
                 homeTip: "Focus on 360° core tension, not sucking your stomach in.",
-                gif: "assets/gifs/0276.gif"
+                gif: "assets/gifs_hd/dead_bug.gif"
               }
             ]
           }
@@ -351,7 +350,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Sit on a chair/bed, brace your elbow against your inner thigh, and curl slowly without swinging.",
                 homeTip: "Twist your pinky slightly up at the top for maximum peak contraction.",
-                gif: "assets/gifs/0297.gif"
+                gif: "assets/gifs_hd/concentration_curl.gif"
               },
               {
                 id: "alternating-dumbbell-curls",
@@ -363,7 +362,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Supinate (turn palm up) as you curl, keeping elbows pinned by your sides.",
                 homeTip: "Stand with your back lightly against a wall to eliminate body swing.",
-                gif: "assets/gifs/0285.gif"
+                gif: "assets/gifs_hd/double_arm_dumbbell_curl.gif"
               },
               {
                 id: "dumbbell-drag-curls",
@@ -392,7 +391,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Angle your arms slightly outward (~30–45° from your torso) and curl to hit the inner/short head.",
                 homeTip: "Keep shoulders relaxed and down away from your ears.",
-                gif: "assets/gifs/0285.gif"
+                gif: "assets/gifs_hd/dumbbell_curl.gif"
               }
             ]
           },
@@ -409,7 +408,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Use a neutral (palms-facing-each-other) grip throughout the rep.",
                 homeTip: "You can usually go slightly heavier on hammer curls than standard curls.",
-                gif: "assets/gifs/0313.gif"
+                gif: "assets/gifs_hd/hammer_curl.gif"
               },
               {
                 id: "dumbbell-reverse-curls",
@@ -421,7 +420,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Hold dumbbells with palms facing down (overhand) and curl smoothly.",
                 homeTip: "Use lighter weight to keep wrists straight and strong.",
-                gif: "assets/gifs/0429.gif"
+                gif: "assets/gifs_hd/dumbbell_reverse_curl.gif"
               },
               {
                 id: "cross-body-hammer-curls",
@@ -463,7 +462,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Rest forearms on your thighs palms-up and curl the dumbbells using only your wrists.",
                 homeTip: "Let the dumbbell roll slightly toward your fingertips at the bottom.",
-                gif: "assets/gifs/0126.gif"
+                gif: "assets/gifs_hd/dumbbell_wrist_curl.gif"
               },
               {
                 id: "farmers-carry",
@@ -475,7 +474,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Hold heavy dumbbells at your sides, stand tall with shoulders packed, and walk steadily.",
                 homeTip: "Walk laps in your hallway or march in place if space is tight.",
-                gif: "assets/gifs/2133.gif"
+                gif: "assets/gifs_hd/farmers_walk.gif"
               }
             ]
           },
@@ -492,7 +491,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Rest forearms on thighs palms-down and lift the backs of your hands up.",
                 homeTip: "Use light weight — extensors fatigue fast.",
-                gif: "assets/gifs/0385.gif"
+                gif: "assets/gifs_hd/barbell_reverse_wrist_curl.gif"
               }
             ]
           },
@@ -509,7 +508,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Neutral grip builds both the brachialis and brachioradialis.",
                 homeTip: "Squeeze the dumbbell handle tightly on every rep.",
-                gif: "assets/gifs/0313.gif"
+                gif: "assets/gifs_hd/hammer_curl.gif"
               }
             ]
           }
@@ -563,7 +562,7 @@ const SPLITS = {
                 restSec: 90,
                 cue: "Hold one dumbbell vertically at your chest, keep torso upright, and sit deep between your knees.",
                 homeTip: "Elevate heels slightly on a folded mat/book if ankle mobility is tight.",
-                gif: "assets/gifs/1760.gif"
+                gif: "assets/gifs_hd/dumbbell_goblet_squat.gif"
               },
               {
                 id: "dumbbell-reverse-lunges-quads",
@@ -575,7 +574,7 @@ const SPLITS = {
                 restSec: 75,
                 cue: "Step back softly, drop back knee toward the floor, and drive up through your front heel.",
                 homeTip: "Easier on the knees than forward lunges and needs very little floor space.",
-                gif: "assets/gifs/0381.gif"
+                gif: "assets/gifs_hd/dumbbell_lunge.gif"
               },
               {
                 id: "dumbbell-split-squats",
@@ -587,7 +586,7 @@ const SPLITS = {
                 restSec: 75,
                 cue: "Stay in a staggered stance and lower straight down with your front shin slightly forward.",
                 homeTip: "Hold a wall/chair with one hand if balance limits your leg drive.",
-                gif: "assets/gifs/0410.gif"
+                gif: "assets/gifs_hd/dumbbell_bulgarian_split_squat.gif"
               }
             ]
           },
@@ -604,7 +603,7 @@ const SPLITS = {
                 restSec: 90,
                 cue: "Push hips straight back with a flat back and soft knees until you feel a deep hamstring stretch.",
                 homeTip: "Stop lowering as soon as your hips stop moving backward.",
-                gif: "assets/gifs/1459.gif"
+                gif: "assets/gifs_hd/dumbbell_romanian_deadlift.gif"
               },
               {
                 id: "single-leg-rdl",
@@ -646,7 +645,7 @@ const SPLITS = {
                 restSec: 75,
                 cue: "Take a wide stance with toes pointed out ~45° and hold a dumbbell between your legs.",
                 homeTip: "Keep your knees tracking in line with your toes.",
-                gif: "assets/gifs/0413.gif"
+                gif: "assets/gifs_hd/dumbbell_sumo_deadlift.gif"
               },
               {
                 id: "dumbbell-lateral-lunges",
@@ -658,7 +657,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Step wide to the side, sit back into that hip while keeping the trailing leg straight.",
                 homeTip: "Great for hip mobility as well as inner-thigh strength.",
-                gif: "assets/gifs/0336.gif"
+                gif: "assets/gifs_hd/dumbbell_lunge.gif"
               },
               {
                 id: "wide-stance-goblet-squats",
@@ -670,7 +669,7 @@ const SPLITS = {
                 restSec: 75,
                 cue: "Keep chest proud and push knees out over toes as you descend.",
                 homeTip: "Pause 1 second at the bottom to maximize adductor recruitment.",
-                gif: "assets/gifs/1760.gif"
+                gif: "assets/gifs_hd/dumbbell_goblet_squat.gif"
               }
             ]
           },
@@ -687,7 +686,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Rest a dumbbell across your hips, drive through heels, and squeeze glutes at the top.",
                 homeTip: "Place a folded towel under the dumbbell for hip comfort.",
-                gif: "assets/gifs/3013.gif"
+                gif: "assets/gifs_hd/glute_bridge.gif"
               },
               {
                 id: "dumbbell-reverse-lunges-glutes",
@@ -699,7 +698,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Take a slightly longer step back and lean torso slightly forward to load the glutes.",
                 homeTip: "Keep weight in your front heel.",
-                gif: "assets/gifs/0381.gif"
+                gif: "assets/gifs_hd/dumbbell_lunge.gif"
               },
               {
                 id: "dumbbell-frog-pumps",
@@ -711,7 +710,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Press soles of feet together, knees wide, dumbbell on hips, and pulse hips up.",
                 homeTip: "Tuck chin slightly toward chest to keep lower back neutral.",
-                gif: "assets/gifs/3013.gif"
+                gif: "assets/gifs_hd/glute_bridge.gif"
               }
             ]
           },
@@ -728,7 +727,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Rise high onto the balls of your feet, pause 1-2 seconds at the top, and lower slowly.",
                 homeTip: "Stand on a thick book or step edge for a deeper stretch.",
-                gif: "assets/gifs/0417.gif"
+                gif: "assets/gifs_hd/calf_raise.gif"
               },
               {
                 id: "single-leg-calf-raises",
@@ -740,7 +739,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Hold a dumbbell in one hand and steady yourself on a wall with the other.",
                 homeTip: "Doubles the load without needing heavier dumbbells.",
-                gif: "assets/gifs/0409.gif"
+                gif: "assets/gifs_hd/single_leg_calf_raise.gif"
               }
             ]
           },
@@ -800,7 +799,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Raise dumbbells to eye level with straight/soft elbows; avoid swinging your torso.",
                 homeTip: "Alternate arms if your lower back starts to arch.",
-                gif: "assets/gifs/0310.gif"
+                gif: "assets/gifs_hd/dumbbell_front_raise.gif"
               },
               {
                 id: "dumbbell-shoulder-press",
@@ -812,7 +811,7 @@ const SPLITS = {
                 restSec: 75,
                 cue: "Brace your core, keep ribs down, and press overhead until biceps frame your ears.",
                 homeTip: "Can be done seated on a sturdy chair or standing (more core work).",
-                gif: "assets/gifs/0426.gif"
+                gif: "assets/gifs_hd/standing_dumbbell_shoulder_press.gif"
               }
             ]
           },
@@ -829,7 +828,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Lead with elbows slightly forward in the scapular plane up to shoulder height.",
                 homeTip: "Slow down the lowering phase (3s) to make lighter dumbbells feel heavy.",
-                gif: "assets/gifs/0334.gif"
+                gif: "assets/gifs_hd/dumbbell_lateral_raise.gif"
               }
             ]
           },
@@ -846,7 +845,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "Hinge forward ~45–60° and row with elbows flared wide to hit the rear delts.",
                 homeTip: "Keep your neck neutral — look at the floor a few feet ahead.",
-                gif: "assets/gifs/0377.gif"
+                gif: "assets/gifs_hd/dumbbell_seated_bent_over_rear_delt_row.gif"
               },
               {
                 id: "bent-over-reverse-fly",
@@ -858,7 +857,7 @@ const SPLITS = {
                 restSec: 60,
                 cue: "With a flat back, sweep light dumbbells out to the sides in a wide arc.",
                 homeTip: "Rest your forehead on the back of a chair for extra stability.",
-                gif: "assets/gifs/0383.gif"
+                gif: "assets/gifs_hd/incline_dumbbell_reverse_fly.gif"
               }
             ]
           }
@@ -888,7 +887,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Hold a dumbbell on your upper chest and curl your ribcage toward your pelvis.",
                 homeTip: "Exhale sharply at the top of every crunch.",
-                gif: "assets/gifs/0832.gif"
+                gif: "assets/gifs_hd/crunches.gif"
               },
               {
                 id: "reverse-crunch",
@@ -900,7 +899,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Lift your hips slightly off the floor by curling your knees toward your chest.",
                 homeTip: "Lower hips slowly without letting your lower back arch off the mat.",
-                gif: "assets/gifs/0872.gif"
+                gif: "assets/gifs_hd/reverse_crunch.gif"
               },
               {
                 id: "dumbbell-toe-reach-crunch",
@@ -912,7 +911,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Legs vertical, press a light dumbbell straight up toward your toes.",
                 homeTip: "Keep knees slightly soft if hamstrings are tight.",
-                gif: "assets/gifs/3212.gif"
+                gif: "assets/gifs_hd/toe_reaches.gif"
               }
             ]
           },
@@ -929,7 +928,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Hold one dumbbell at a time, bend cleanly to the side, and pull back upright using your obliques.",
                 homeTip: "Avoid leaning forward or backward — move strictly side-to-side.",
-                gif: "assets/gifs/0407.gif"
+                gif: "assets/gifs_hd/dumbbell_side_bend.gif"
               },
               {
                 id: "dumbbell-russian-twists",
@@ -941,7 +940,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Lean back slightly with a tall spine and rotate your torso from side to side.",
                 homeTip: "Keep heels on the floor if your hip flexors take over.",
-                gif: "assets/gifs/0846.gif"
+                gif: "assets/gifs_hd/russian_twist.gif"
               },
               {
                 id: "side-plank-hip-dips",
@@ -953,7 +952,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "From a forearm side plank, tap your hip lightly toward the floor and drive back up.",
                 homeTip: "Use a folded yoga mat under your forearm.",
-                gif: "assets/gifs/1775.gif"
+                gif: "assets/gifs_hd/side_bridge_hip_abduction.gif"
               }
             ]
           },
@@ -970,7 +969,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Keep your lower back pressed flat against the floor while extending opposite arm and leg.",
                 homeTip: "Only lower your leg as far as your lower back stays glued to the floor.",
-                gif: "assets/gifs/0276.gif"
+                gif: "assets/gifs_hd/dead_bug.gif"
               },
               {
                 id: "forearm-plank",
@@ -982,7 +981,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Squeeze glutes and quads, keep shoulders over elbows, and breathe steadily.",
                 homeTip: "Focus on quality tension rather than holding with sagging hips.",
-                gif: "assets/gifs/2135.gif"
+                gif: "assets/gifs_hd/weighted_front_plank.gif"
               },
               {
                 id: "core-bird-dogs",
@@ -994,8 +993,7 @@ const SPLITS = {
                 restSec: 45,
                 cue: "Move slowly with zero lower-back arch; pause 1 second at full extension.",
                 homeTip: "Great spine-friendly finisher.",
-                video: "assets/videos/Superman.mp4",
-                poster: "assets/posters/Superman.jpg"
+                gif: "assets/gifs_hd/bird_dog.gif"
               }
             ]
           }
