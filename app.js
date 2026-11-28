@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "home_iron_state_v1";
-  const CACHE_NAME = "home-iron-v2";
+  const CACHE_NAME = "home-iron-v3";
   const WEIGHT_PRESETS = ["BW", "5 kg", "7.5 kg", "10 kg", "12.5 kg", "15 kg", "20 kg"];
 
   const defaultState = {

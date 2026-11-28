@@ -1,4 +1,4 @@
-const CACHE_NAME = "home-iron-v2";
+const CACHE_NAME = "home-iron-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -49,7 +49,7 @@ self.addEventListener("fetch", (event) => {
 
   // Network-first with cache fallback for HTML/CSS/JS
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-cache" })
       .then((resp) => {
         if (resp.ok) {
           const copy = resp.clone();
