@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Home Dumbbell & Bodyweight Workout</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🏋️</span>
+        <div>
+          <h1>Home Iron</h1>
+          <p class="subtitle">Dumbbells &amp; Bodyweight • 2-Week Split</p>
+        </div>
+      </div>
+
+      <div class="week-toggle" role="group" aria-label="Select week">
+        <button class="week-btn active" data-week="1" type="button">Week 1</button>
+        <button class="week-btn" data-week="2" type="button">Week 2</button>
+      </div>
+    </div>
+
+    <nav class="day-strip" id="dayStrip" aria-label="Workout days"></nav>
+  </header>
+
+  <main class="container">
+    <section class="day-summary" id="daySummary"></section>
+
+    <section class="controls-row" aria-label="Filter and search">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search exercises or muscles..."
+          autocomplete="off"
+        />
+      </div>
+      <div class="filter-pills" id="filterPills"></div>
+    </section>
+
+    <section id="workoutContent" class="workout-content"></section>
+  </main>
+
+  <!-- Floating Rest Timer -->
+  <div class="timer-bar" id="timerBar" aria-live="polite">
+    <div class="timer-info">
+      <span class="timer-label">Rest Timer</span>
+      <span class="timer-display" id="timerDisplay">01:00</span>
+    </div>
+    <div class="timer-actions">
+      <button class="timer-preset" data-seconds="45" type="button">45s</button>
+      <button class="timer-preset" data-seconds="60" type="button">60s</button>
+      <button class="timer-preset" data-seconds="90" type="button">90s</button>
+      <button class="timer-ctrl" id="timerToggleBtn" type="button">Start</button>
+      <button class="timer-ctrl secondary" id="timerResetBtn" type="button" aria-label="Reset timer">↺</button>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
