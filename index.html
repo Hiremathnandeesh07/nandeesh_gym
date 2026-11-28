@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#0b0e14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Home Iron" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
   <title>Home Dumbbell & Bodyweight Workout</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -20,9 +24,17 @@
         </div>
       </div>
 
-      <div class="week-toggle" role="group" aria-label="Select week">
-        <button class="week-btn active" data-week="1" type="button">Week 1</button>
-        <button class="week-btn" data-week="2" type="button">Week 2</button>
+      <div class="header-controls">
+        <button class="wake-btn" id="wakeLockBtn" type="button" title="Keep phone screen awake while working out" aria-pressed="false">
+          ☀️ Screen
+        </button>
+        <button class="install-btn" id="installBtn" type="button" hidden>
+          📲 Install
+        </button>
+        <div class="week-toggle" role="group" aria-label="Select week">
+          <button class="week-btn active" data-week="1" type="button">Week 1</button>
+          <button class="week-btn" data-week="2" type="button">Week 2</button>
+        </div>
       </div>
     </div>
 

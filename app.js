@@ -1,17 +1,23 @@
 (() => {
   const STORAGE_KEY = "home_iron_state_v1";
+  const CACHE_NAME = "home-iron-v2";
+  const WEIGHT_PRESETS = ["BW", "5 kg", "7.5 kg", "10 kg", "12.5 kg", "15 kg", "20 kg"];
 
   const defaultState = {
     week: 1,
     day: getTodayKey(),
     completed: {}, // { "w1-mon-exId": true }
-    logs: {}, // { "w1-mon-exId": { weight: "10kg", sets: "3", reps: "12" } }
-    warmups: {} // { "w1-mon-0": true }
+    logs: {},      // { "w1-mon-exId": { weight: "10 kg", sets: "3", reps: "12" } }
+    warmups: {},   // { "w1-mon-wu-0": true }
+    swapped: {}    // { "w1-mon-exId": true }
   };
 
   let state = loadState();
   let activeFilter = "all";
   let searchQuery = "";
+  let wakeLock = null;
+  let wakeLockWanted = false;
+  let deferredInstallPrompt = null;
 
   // DOM refs
   const dayStripEl = document.getElementById("dayStrip");
@@ -20,6 +26,8 @@
   const workoutContentEl = document.getElementById("workoutContent");
   const searchInputEl = document.getElementById("searchInput");
   const weekBtns = document.querySelectorAll(".week-btn");
+  const wakeLockBtn = document.getElementById("wakeLockBtn");
+  const installBtn = document.getElementById("installBtn");
 
   // Lightbox refs
   const lightboxEl = document.getElementById("lightbox");
@@ -50,7 +58,8 @@
         ...parsed,
         completed: parsed.completed || {},
         logs: parsed.logs || {},
-        warmups: parsed.warmups || {}
+        warmups: parsed.warmups || {},
+        swapped: parsed.swapped || {}
       };
     } catch {
       return { ...defaultState };
@@ -67,6 +76,22 @@
 
   function itemKey(exId) {
     return `w${state.week}-${state.day}-${exId}`;
+  }
+
+  function getActiveExercise(ex) {
+    const isSwapped = Boolean(state.swapped[itemKey(ex.id)] && ex.swap);
+    if (!isSwapped) return { ...ex, isSwapped: false };
+    return {
+      ...ex,
+      ...ex.swap,
+      id: ex.id,
+      restSec: ex.restSec,
+      gif: undefined,
+      video: undefined,
+      poster: undefined,
+      originalName: ex.name,
+      isSwapped: true
+    };
   }
 
   function getCurrentDayObj() {
@@ -141,14 +166,15 @@
             <p class="summary-note">${dayObj.note}</p>
           </div>
           <div class="summary-actions">
-            <button class="btn-ghost" id="exportBtn" type="button">Export Log</button>
+            <button class="btn-ghost" id="offlineCacheBtn" type="button">📥 Offline</button>
+            <button class="btn-ghost" id="exportBtn" type="button">Export</button>
           </div>
         </div>
         <div class="week-stats-row">
           <span>Week ${state.week} Total: <strong>${wkStats.done}/${wkStats.total}</strong> exercises (${wkStats.pct}%)</span>
         </div>
       `;
-      bindExportBtn();
+      bindSummaryActions();
       return;
     }
 
@@ -165,6 +191,7 @@
           <p class="summary-note">${split.note}</p>
         </div>
         <div class="summary-actions">
+          <button class="btn-ghost" id="offlineCacheBtn" type="button">📥 Offline</button>
           <button class="btn-ghost" id="exportBtn" type="button">Export</button>
           <button class="btn-ghost" id="resetDayBtn" type="button">Reset Day</button>
         </div>
@@ -190,10 +217,10 @@
       saveState();
       render();
     });
-    bindExportBtn();
+    bindSummaryActions();
   }
 
-  function bindExportBtn() {
+  function bindSummaryActions() {
     document.getElementById("exportBtn")?.addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -203,6 +230,65 @@
       a.click();
       URL.revokeObjectURL(url);
     });
+
+    const offlineBtn = document.getElementById("offlineCacheBtn");
+    if (offlineBtn) {
+      offlineBtn.addEventListener("click", () => cacheAllMediaOffline(offlineBtn));
+    }
+  }
+
+  async function cacheAllMediaOffline(btn) {
+    if (!("caches" in window)) {
+      btn.textContent = "Unsupported";
+      return;
+    }
+    const urls = new Set([
+      "./",
+      "./index.html",
+      "./styles.css",
+      "./data.js",
+      "./app.js",
+      "./manifest.webmanifest"
+    ]);
+    for (const split of Object.values(SPLITS)) {
+      for (const sec of split.sections) {
+        for (const a of sec.anatomy || []) urls.add(a.src);
+        for (const grp of sec.groups) {
+          for (const ex of grp.exercises) {
+            if (ex.gif) urls.add(ex.gif);
+            if (ex.video) urls.add(ex.video);
+            if (ex.poster) urls.add(ex.poster);
+          }
+        }
+      }
+    }
+
+    const list = Array.from(urls);
+    btn.disabled = true;
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      let done = 0;
+      const batchSize = 6;
+      for (let i = 0; i < list.length; i += batchSize) {
+        const chunk = list.slice(i, i + batchSize);
+        await Promise.all(
+          chunk.map(async (u) => {
+            const existing = await cache.match(u);
+            if (!existing) {
+              const resp = await fetch(u);
+              if (resp.ok) await cache.put(u, resp);
+            }
+            done += 1;
+          })
+        );
+        btn.textContent = `📥 ${done}/${list.length}`;
+      }
+      btn.textContent = "✓ Offline Ready";
+    } catch {
+      btn.textContent = "Retry Offline";
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   function renderFilterPills() {
@@ -266,7 +352,8 @@
     `;
   }
 
-  function renderExerciseCard(ex) {
+  function renderExerciseCard(rawEx) {
+    const ex = getActiveExercise(rawEx);
     const key = itemKey(ex.id);
     const isDone = Boolean(state.completed[key]);
     const savedLog = state.logs[key] || {};
@@ -276,9 +363,15 @@
     const equipClass = ex.equipment.toLowerCase() === "bodyweight" ? "bodyweight" : "dumbbell";
     const hasVideo = Boolean(ex.video);
     const hasGif = Boolean(ex.gif);
+    const hasSwap = Boolean(rawEx.swap);
+
+    const chipsHtml = WEIGHT_PRESETS.map((preset) => {
+      const isMatch = weight.trim().toLowerCase() === preset.toLowerCase();
+      return `<button class="weight-chip ${isMatch ? "active" : ""}" data-weight="${escapeHtml(preset)}" type="button">${escapeHtml(preset)}</button>`;
+    }).join("");
 
     return `
-      <article class="exercise-card ${isDone ? "done" : ""}" data-ex-id="${ex.id}">
+      <article class="exercise-card ${isDone ? "done" : ""} ${ex.isSwapped ? "swapped" : ""}" data-ex-id="${ex.id}">
         <div class="ex-top">
           <input
             type="checkbox"
@@ -291,8 +384,12 @@
               <h4 class="ex-name">${escapeHtml(ex.name)}</h4>
               <span class="equip-tag ${equipClass}">${escapeHtml(ex.equipment)}</span>
               ${ex.tempo ? `<span class="tempo-tag">Tempo ${escapeHtml(ex.tempo)}</span>` : ""}
+              ${ex.isSwapped ? `<span class="swap-badge">Swapped</span>` : ""}
             </div>
-            <p class="ex-prescription">Target: ${escapeHtml(ex.defaultSets)} sets × ${escapeHtml(ex.defaultReps)} • Rest ${ex.restSec}s</p>
+            <p class="ex-prescription">
+              Target: ${escapeHtml(ex.defaultSets)} sets × ${escapeHtml(ex.defaultReps)} • Rest ${ex.restSec}s
+              ${ex.isSwapped ? ` • Alt for ${escapeHtml(ex.originalName)}` : ""}
+            </p>
           </div>
         </div>
 
@@ -311,10 +408,21 @@
           </div>
         </div>
 
+        <div class="weight-chips" aria-label="Quick weight presets">
+          ${chipsHtml}
+        </div>
+
         <div class="ex-footer">
-          <button class="demo-toggle" type="button" aria-expanded="false">
-            ${hasGif || hasVideo ? "▶ 3D Demo & Form" : "💡 Form Cue"}
-          </button>
+          <div class="ex-footer-left">
+            <button class="demo-toggle" type="button" aria-expanded="false">
+              ${hasGif || hasVideo ? "▶ 3D Demo & Form" : "💡 Form Cue"}
+            </button>
+            ${
+              hasSwap
+                ? `<button class="swap-btn" type="button" title="Swap to home alternative">${ex.isSwapped ? "↺ Original" : "⇄ Swap"}</button>`
+                : ""
+            }
+          </div>
           <button class="rest-quick" data-rest="${ex.restSec}" type="button">
             ⏱ ${ex.restSec}s Rest
           </button>
@@ -370,13 +478,15 @@
       .map((sec) => {
         const filteredGroups = sec.groups
           .map((grp) => {
-            const matchingEx = grp.exercises.filter((ex) => {
+            const matchingEx = grp.exercises.filter((rawEx) => {
               if (!q) return true;
+              const active = getActiveExercise(rawEx);
               return (
-                ex.name.toLowerCase().includes(q) ||
+                active.name.toLowerCase().includes(q) ||
+                rawEx.name.toLowerCase().includes(q) ||
                 grp.target.toLowerCase().includes(q) ||
                 sec.name.toLowerCase().includes(q) ||
-                ex.equipment.toLowerCase().includes(q)
+                active.equipment.toLowerCase().includes(q)
               );
             });
             return { ...grp, exercises: matchingEx };
@@ -441,6 +551,82 @@
     renderSummary();
     renderFilterPills();
     renderWorkoutContent();
+  }
+
+  // Wake Lock API
+  async function requestWakeLock() {
+    if (!("wakeLock" in navigator)) {
+      wakeLockBtn.textContent = "☀️ Unsupported";
+      setTimeout(() => {
+        wakeLockBtn.textContent = "☀️ Screen";
+      }, 1800);
+      return;
+    }
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLockWanted = true;
+      updateWakeBtn(true);
+      wakeLock.addEventListener("release", () => {
+        wakeLock = null;
+        if (document.visibilityState === "visible" && wakeLockWanted) {
+          // Released by system; reflect state unless visibilitychange re-acquires
+          updateWakeBtn(false);
+        }
+      });
+    } catch {
+      wakeLockWanted = false;
+      updateWakeBtn(false);
+    }
+  }
+
+  async function releaseWakeLock() {
+    wakeLockWanted = false;
+    if (wakeLock) {
+      await wakeLock.release().catch(() => {});
+      wakeLock = null;
+    }
+    updateWakeBtn(false);
+  }
+
+  function updateWakeBtn(active) {
+    wakeLockBtn.classList.toggle("active", active);
+    wakeLockBtn.setAttribute("aria-pressed", active ? "true" : "false");
+    wakeLockBtn.textContent = active ? "☀️ Awake On" : "☀️ Screen";
+  }
+
+  wakeLockBtn.addEventListener("click", () => {
+    if (wakeLockWanted) {
+      releaseWakeLock();
+    } else {
+      requestWakeLock();
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && wakeLockWanted && !wakeLock) {
+      requestWakeLock();
+    }
+  });
+
+  // PWA Install & Service Worker
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtn.hidden = false;
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installBtn.hidden = true;
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
   }
 
   // Event Listeners
@@ -511,10 +697,47 @@
       state.logs[key] = state.logs[key] || {};
       state.logs[key][field] = e.target.value;
       saveState();
+
+      if (field === "weight") {
+        const val = e.target.value.trim().toLowerCase();
+        card.querySelectorAll(".weight-chip").forEach((chip) => {
+          chip.classList.toggle("active", chip.dataset.weight.toLowerCase() === val);
+        });
+      }
     }
   });
 
   workoutContentEl.addEventListener("click", (e) => {
+    const chip = e.target.closest(".weight-chip");
+    if (chip) {
+      const card = chip.closest(".exercise-card");
+      const key = itemKey(card.dataset.exId);
+      const val = chip.dataset.weight;
+      state.logs[key] = state.logs[key] || {};
+      state.logs[key].weight = val;
+      saveState();
+      const input = card.querySelector('.log-input[data-field="weight"]');
+      if (input) input.value = val;
+      card.querySelectorAll(".weight-chip").forEach((c) => {
+        c.classList.toggle("active", c === chip);
+      });
+      return;
+    }
+
+    const swapBtn = e.target.closest(".swap-btn");
+    if (swapBtn) {
+      const card = swapBtn.closest(".exercise-card");
+      const key = itemKey(card.dataset.exId);
+      if (state.swapped[key]) {
+        delete state.swapped[key];
+      } else {
+        state.swapped[key] = true;
+      }
+      saveState();
+      renderWorkoutContent();
+      return;
+    }
+
     const demoBtn = e.target.closest(".demo-toggle");
     if (demoBtn) {
       const card = demoBtn.closest(".exercise-card");
