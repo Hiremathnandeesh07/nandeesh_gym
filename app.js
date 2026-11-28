@@ -275,7 +275,6 @@
     const reps = savedLog.reps ?? ex.defaultReps;
     const equipClass = ex.equipment.toLowerCase() === "bodyweight" ? "bodyweight" : "dumbbell";
     const hasVideo = Boolean(ex.video);
-    const motionHtml = !hasVideo && ex.motion && window.getMotionDemoHtml ? window.getMotionDemoHtml(ex.motion) : "";
 
     return `
       <article class="exercise-card ${isDone ? "done" : ""}" data-ex-id="${ex.id}">
@@ -313,7 +312,7 @@
 
         <div class="ex-footer">
           <button class="demo-toggle" type="button" aria-expanded="false">
-            ${hasVideo ? "▶ Video Demo & Form" : motionHtml ? "🎞️ Animated Form & Cue" : "💡 Form Cue"}
+            ${hasVideo ? "▶ Video Demo & Form" : "💡 Form Cue"}
           </button>
           <button class="rest-quick" data-rest="${ex.restSec}" type="button">
             ⏱ ${ex.restSec}s Rest
@@ -326,11 +325,11 @@
           ${
             hasVideo
               ? `<div class="ex-media">
-                   <video controls playsinline loop muted preload="none" poster="${ex.poster || ""}">
+                   <video controls playsinline loop muted preload="metadata" poster="${ex.poster || ""}">
                      <source src="${ex.video}" type="video/mp4" />
                    </video>
                  </div>`
-              : motionHtml
+              : ""
           }
         </div>
       </article>
