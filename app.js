@@ -86,9 +86,9 @@
       ...ex.swap,
       id: ex.id,
       restSec: ex.restSec,
-      gif: undefined,
-      video: undefined,
-      poster: undefined,
+      gif: ex.swap.gif || (!ex.swap.video ? ex.gif : undefined),
+      video: ex.swap.video,
+      poster: ex.swap.poster,
       originalName: ex.name,
       isSwapped: true
     };
@@ -258,6 +258,9 @@
             if (ex.gif) urls.add(ex.gif);
             if (ex.video) urls.add(ex.video);
             if (ex.poster) urls.add(ex.poster);
+            if (ex.swap?.gif) urls.add(ex.swap.gif);
+            if (ex.swap?.video) urls.add(ex.swap.video);
+            if (ex.swap?.poster) urls.add(ex.swap.poster);
           }
         }
       }
