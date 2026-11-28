@@ -1274,3 +1274,58 @@ input {
 [data-theme="light"] .swap-btn:hover {
   border-color: rgba(15, 23, 42, 0.35);
 }
+
+/* Collapsible Timer Pill & ±15s Adjust */
+.timer-actions {
+  flex-wrap: wrap;
+}
+
+.timer-adjust {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.timer-adjust:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="light"] .timer-adjust:hover {
+  border-color: rgba(15, 23, 42, 0.3);
+}
+
+.timer-bar.running {
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.timer-bar.minimized {
+  left: auto;
+  right: 14px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border-radius: 999px;
+  padding: 9px 15px;
+  cursor: pointer;
+  gap: 0;
+}
+
+.timer-bar.minimized .timer-info {
+  gap: 7px;
+}
+
+.timer-bar.minimized .timer-label,
+.timer-bar.minimized .timer-actions {
+  display: none;
+}
+
+.timer-icon {
+  font-size: 1rem;
+  line-height: 1;
+}

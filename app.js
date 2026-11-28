@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "home_iron_state_v1";
-  const CACHE_NAME = "home-iron-v4";
+  const CACHE_NAME = "home-iron-v5";
   const WEIGHT_PRESETS = ["BW", "5 kg", "7.5 kg", "10 kg", "12.5 kg", "15 kg", "20 kg"];
 
   const defaultState = {
@@ -41,9 +41,13 @@
   let timerDuration = 60;
   let timerRemaining = 60;
   let timerInterval = null;
+  let timerMinimized = false;
+  const timerBarEl = document.getElementById("timerBar");
+  const timerInfoEl = document.getElementById("timerInfo");
   const timerDisplayEl = document.getElementById("timerDisplay");
   const timerToggleBtn = document.getElementById("timerToggleBtn");
   const timerResetBtn = document.getElementById("timerResetBtn");
+  const timerMinBtn = document.getElementById("timerMinBtn");
 
   function getTodayKey() {
     const map = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -838,6 +842,7 @@
       timerInterval = null;
     }
     timerToggleBtn.textContent = "Start";
+    timerBarEl.classList.remove("running");
   }
 
   function startTimer(seconds) {
@@ -848,6 +853,7 @@
     stopTimer();
     updateTimerDisplay();
     timerToggleBtn.textContent = "Pause";
+    timerBarEl.classList.add("running");
     timerInterval = setInterval(() => {
       timerRemaining -= 1;
       updateTimerDisplay();
@@ -859,6 +865,19 @@
         if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
       }
     }, 1000);
+  }
+
+  function adjustTimer(delta) {
+    timerRemaining = Math.max(5, timerRemaining + delta);
+    if (!timerInterval) {
+      timerDuration = timerRemaining;
+    }
+    updateTimerDisplay();
+  }
+
+  function setTimerMinimized(min) {
+    timerMinimized = min;
+    timerBarEl.classList.toggle("minimized", min);
   }
 
   function playBeep() {
@@ -883,6 +902,10 @@
     btn.addEventListener("click", () => startTimer(Number(btn.dataset.seconds)));
   });
 
+  document.querySelectorAll(".timer-adjust").forEach((btn) => {
+    btn.addEventListener("click", () => adjustTimer(Number(btn.dataset.delta)));
+  });
+
   timerToggleBtn.addEventListener("click", () => {
     if (timerInterval) {
       stopTimer();
@@ -895,6 +918,19 @@
     stopTimer();
     timerRemaining = timerDuration;
     updateTimerDisplay();
+  });
+
+  timerMinBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setTimerMinimized(true);
+  });
+
+  timerInfoEl.addEventListener("click", () => {
+    if (timerMinimized) setTimerMinimized(false);
+  });
+
+  timerBarEl.addEventListener("click", () => {
+    if (timerMinimized) setTimerMinimized(false);
   });
 
   function escapeHtml(str) {

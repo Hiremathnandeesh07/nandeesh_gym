@@ -69,16 +69,20 @@
 
   <!-- Floating Rest Timer -->
   <div class="timer-bar" id="timerBar" aria-live="polite">
-    <div class="timer-info">
+    <div class="timer-info" id="timerInfo" title="Tap to expand timer">
+      <span class="timer-icon" aria-hidden="true">⏱</span>
       <span class="timer-label">Rest Timer</span>
       <span class="timer-display" id="timerDisplay">01:00</span>
     </div>
     <div class="timer-actions">
+      <button class="timer-adjust" data-delta="-15" type="button" aria-label="Subtract 15 seconds">-15s</button>
       <button class="timer-preset" data-seconds="45" type="button">45s</button>
       <button class="timer-preset" data-seconds="60" type="button">60s</button>
       <button class="timer-preset" data-seconds="90" type="button">90s</button>
+      <button class="timer-adjust" data-delta="15" type="button" aria-label="Add 15 seconds">+15s</button>
       <button class="timer-ctrl" id="timerToggleBtn" type="button">Start</button>
       <button class="timer-ctrl secondary" id="timerResetBtn" type="button" aria-label="Reset timer">↺</button>
+      <button class="timer-ctrl secondary" id="timerMinBtn" type="button" aria-label="Minimize timer" title="Minimize timer">▾</button>
     </div>
   </div>
 

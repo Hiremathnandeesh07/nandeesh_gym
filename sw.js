@@ -1,4 +1,4 @@
-const CACHE_NAME = "home-iron-v4";
+const CACHE_NAME = "home-iron-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
