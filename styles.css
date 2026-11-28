@@ -1329,3 +1329,17 @@ input {
   font-size: 1rem;
   line-height: 1;
 }
+
+.timer-expand-hint {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.timer-bar.minimized .timer-info {
+  align-items: center;
+}
+
+.timer-bar.minimized .timer-expand-hint {
+  display: inline;
+}

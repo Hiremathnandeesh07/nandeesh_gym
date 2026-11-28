@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "home_iron_state_v1";
-  const CACHE_NAME = "home-iron-v5";
+  const CACHE_NAME = "home-iron-v6";
   const WEIGHT_PRESETS = ["BW", "5 kg", "7.5 kg", "10 kg", "12.5 kg", "15 kg", "20 kg"];
 
   const defaultState = {
@@ -656,6 +656,13 @@
   });
 
   if ("serviceWorker" in navigator) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
