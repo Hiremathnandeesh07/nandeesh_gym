@@ -5,7 +5,8 @@
     week: 1,
     day: getTodayKey(),
     completed: {}, // { "w1-mon-exId": true }
-    logs: {} // { "w1-mon-exId": { weight: "10kg", sets: "3", reps: "12" } }
+    logs: {}, // { "w1-mon-exId": { weight: "10kg", sets: "3", reps: "12" } }
+    warmups: {} // { "w1-mon-0": true }
   };
 
   let state = loadState();
@@ -48,7 +49,8 @@
         ...defaultState,
         ...parsed,
         completed: parsed.completed || {},
-        logs: parsed.logs || {}
+        logs: parsed.logs || {},
+        warmups: parsed.warmups || {}
       };
     } catch {
       return { ...defaultState };
@@ -85,6 +87,18 @@
     return all;
   }
 
+  function getWeekStats(weekNum) {
+    let total = 0;
+    let done = 0;
+    for (const dayObj of WEEK_SCHEDULE) {
+      if (dayObj.isRest) continue;
+      const exs = getDayExercises(dayObj);
+      total += exs.length;
+      done += exs.filter((ex) => state.completed[`w${weekNum}-${dayObj.key}-${ex.id}`]).length;
+    }
+    return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+
   function renderWeekButtons() {
     weekBtns.forEach((btn) => {
       const wk = Number(btn.dataset.week);
@@ -98,11 +112,15 @@
       const split = d.isRest ? d : SPLITS[d.splitKey];
       const isActive = d.key === state.day;
       const isToday = d.key === todayKey;
+      const exs = getDayExercises(d);
+      const done = exs.filter((ex) => state.completed[`w${state.week}-${d.key}-${ex.id}`]).length;
+      const isDayComplete = !d.isRest && exs.length > 0 && done === exs.length;
+
       return `
-        <button class="day-pill ${isActive ? "active" : ""}" data-day="${d.key}" type="button">
+        <button class="day-pill ${isActive ? "active" : ""} ${isDayComplete ? "day-done" : ""}" data-day="${d.key}" type="button">
           <span class="day-pill-top">
             <span>${d.dayName}</span>
-            ${isToday ? '<span class="today-dot" title="Today"></span>' : ""}
+            ${isDayComplete ? '<span class="done-badge" title="Completed">✓</span>' : isToday ? '<span class="today-dot" title="Today"></span>' : ""}
           </span>
           <span class="day-pill-sub">${split.shortLabel}</span>
         </button>
@@ -112,6 +130,8 @@
 
   function renderSummary() {
     const dayObj = getCurrentDayObj();
+    const wkStats = getWeekStats(state.week);
+
     if (dayObj.isRest) {
       daySummaryEl.innerHTML = `
         <div class="summary-header">
@@ -120,8 +140,15 @@
             <h2 class="summary-title">${dayObj.title}</h2>
             <p class="summary-note">${dayObj.note}</p>
           </div>
+          <div class="summary-actions">
+            <button class="btn-ghost" id="exportBtn" type="button">Export Log</button>
+          </div>
+        </div>
+        <div class="week-stats-row">
+          <span>Week ${state.week} Total: <strong>${wkStats.done}/${wkStats.total}</strong> exercises (${wkStats.pct}%)</span>
         </div>
       `;
+      bindExportBtn();
       return;
     }
 
@@ -138,17 +165,21 @@
           <p class="summary-note">${split.note}</p>
         </div>
         <div class="summary-actions">
+          <button class="btn-ghost" id="exportBtn" type="button">Export</button>
           <button class="btn-ghost" id="resetDayBtn" type="button">Reset Day</button>
         </div>
       </div>
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>${doneCount} of ${allEx.length} exercises completed</span>
+          <span>Today: ${doneCount} of ${allEx.length} exercises</span>
           <strong>${pct}%</strong>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width: ${pct}%"></div>
         </div>
+      </div>
+      <div class="week-stats-row">
+        <span>Week ${state.week} Overall: <strong>${wkStats.done}/${wkStats.total}</strong> (${wkStats.pct}%)</span>
       </div>
     `;
 
@@ -158,6 +189,19 @@
       });
       saveState();
       render();
+    });
+    bindExportBtn();
+  }
+
+  function bindExportBtn() {
+    document.getElementById("exportBtn")?.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `home-iron-log-week${state.week}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
     });
   }
 
@@ -183,6 +227,45 @@
       .join("");
   }
 
+  function renderWarmupCooldown(split) {
+    if (!split.warmup?.length && !split.cooldown?.length) return "";
+    const warmupItems = (split.warmup || [])
+      .map((item, idx) => {
+        const k = `w${state.week}-${state.day}-wu-${idx}`;
+        const checked = Boolean(state.warmups[k]);
+        return `
+          <label class="protocol-item ${checked ? "done" : ""}">
+            <input type="checkbox" class="wu-check" data-wu-key="${k}" ${checked ? "checked" : ""} />
+            <span>${escapeHtml(item)}</span>
+          </label>
+        `;
+      })
+      .join("");
+
+    const cooldownItems = (split.cooldown || [])
+      .map((item) => `<li class="cooldown-li">🧘 ${escapeHtml(item)}</li>`)
+      .join("");
+
+    return `
+      <details class="protocol-card">
+        <summary class="protocol-summary">
+          <span>🔥 5-Min Warm-Up &amp; Post-Workout Stretch</span>
+          <span class="protocol-hint">Tap to expand</span>
+        </summary>
+        <div class="protocol-body">
+          <div>
+            <h4 class="protocol-sub">Dynamic Warm-Up</h4>
+            <div class="protocol-list">${warmupItems}</div>
+          </div>
+          <div>
+            <h4 class="protocol-sub">Cool-Down Stretch</h4>
+            <ul class="cooldown-list">${cooldownItems}</ul>
+          </div>
+        </div>
+      </details>
+    `;
+  }
+
   function renderExerciseCard(ex) {
     const key = itemKey(ex.id);
     const isDone = Boolean(state.completed[key]);
@@ -190,8 +273,9 @@
     const weight = savedLog.weight ?? "";
     const sets = savedLog.sets ?? ex.defaultSets;
     const reps = savedLog.reps ?? ex.defaultReps;
-    const hasMedia = Boolean(ex.video || ex.image);
     const equipClass = ex.equipment.toLowerCase() === "bodyweight" ? "bodyweight" : "dumbbell";
+    const hasVideo = Boolean(ex.video);
+    const motionHtml = !hasVideo && ex.motion && window.getMotionDemoHtml ? window.getMotionDemoHtml(ex.motion) : "";
 
     return `
       <article class="exercise-card ${isDone ? "done" : ""}" data-ex-id="${ex.id}">
@@ -206,6 +290,7 @@
             <div class="ex-title-row">
               <h4 class="ex-name">${escapeHtml(ex.name)}</h4>
               <span class="equip-tag ${equipClass}">${escapeHtml(ex.equipment)}</span>
+              ${ex.tempo ? `<span class="tempo-tag">Tempo ${escapeHtml(ex.tempo)}</span>` : ""}
             </div>
             <p class="ex-prescription">Target: ${escapeHtml(ex.defaultSets)} sets × ${escapeHtml(ex.defaultReps)} • Rest ${ex.restSec}s</p>
           </div>
@@ -228,7 +313,7 @@
 
         <div class="ex-footer">
           <button class="demo-toggle" type="button" aria-expanded="false">
-            ${hasMedia ? "▶ Demo & Form" : "💡 Form Cue"}
+            ${hasVideo ? "▶ Video Demo & Form" : motionHtml ? "🎞️ Animated Form & Cue" : "💡 Form Cue"}
           </button>
           <button class="rest-quick" data-rest="${ex.restSec}" type="button">
             ⏱ ${ex.restSec}s Rest
@@ -237,18 +322,15 @@
 
         <div class="ex-details" hidden>
           <p class="ex-cue">${escapeHtml(ex.cue)}</p>
+          ${ex.homeTip ? `<p class="ex-home-tip">🏠 <strong>Home Tip:</strong> ${escapeHtml(ex.homeTip)}</p>` : ""}
           ${
-            ex.video
+            hasVideo
               ? `<div class="ex-media">
                    <video controls playsinline loop muted preload="none" poster="${ex.poster || ""}">
                      <source src="${ex.video}" type="video/mp4" />
                    </video>
                  </div>`
-              : ex.image
-              ? `<div class="ex-media">
-                   <img src="${ex.image}" alt="${escapeHtml(ex.name)}" loading="lazy" class="zoomable-img" data-caption="${escapeHtml(ex.name)}" />
-                 </div>`
-              : ""
+              : motionHtml
           }
         </div>
       </article>
@@ -277,6 +359,7 @@
 
     const split = SPLITS[dayObj.splitKey];
     const q = searchQuery.trim().toLowerCase();
+    const protocolHtml = !q ? renderWarmupCooldown(split) : "";
 
     const sectionsHtml = split.sections
       .filter((sec) => activeFilter === "all" || activeFilter === sec.id)
@@ -343,8 +426,9 @@
       .join("");
 
     workoutContentEl.innerHTML =
-      sectionsHtml ||
-      `<div class="empty-state">No exercises matched "${escapeHtml(searchQuery)}". Try clearing your search.</div>`;
+      protocolHtml +
+      (sectionsHtml ||
+        `<div class="empty-state">No exercises matched "${escapeHtml(searchQuery)}". Try clearing your search.</div>`);
   }
 
   function render() {
@@ -390,8 +474,7 @@
   workoutContentEl.addEventListener("change", (e) => {
     if (e.target.classList.contains("ex-check")) {
       const card = e.target.closest(".exercise-card");
-      const exId = card.dataset.exId;
-      const key = itemKey(exId);
+      const key = itemKey(card.dataset.exId);
       if (e.target.checked) {
         state.completed[key] = true;
       } else {
@@ -400,6 +483,19 @@
       saveState();
       card.classList.toggle("done", e.target.checked);
       renderSummary();
+      renderDayStrip();
+      return;
+    }
+
+    if (e.target.classList.contains("wu-check")) {
+      const wuKey = e.target.dataset.wuKey;
+      if (e.target.checked) {
+        state.warmups[wuKey] = true;
+      } else {
+        delete state.warmups[wuKey];
+      }
+      saveState();
+      e.target.closest(".protocol-item")?.classList.toggle("done", e.target.checked);
     }
   });
 

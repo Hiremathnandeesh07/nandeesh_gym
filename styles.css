@@ -373,8 +373,10 @@ input {
 
 .anatomy-card img {
   width: 100%;
-  max-height: 220px;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #111620;
   display: block;
 }
 
@@ -759,3 +761,269 @@ input {
   padding: 36px 16px;
   color: var(--muted);
 }
+
+/* Weekly Stats & Day Done */
+.week-stats-row {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.done-badge {
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 0.8rem;
+}
+
+.day-pill.day-done {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+/* Warm-Up & Cool-Down Protocol */
+.protocol-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.protocol-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  list-style: none;
+}
+
+.protocol-summary::-webkit-details-marker {
+  display: none;
+}
+
+.protocol-hint {
+  font-size: 0.76rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.protocol-body {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 680px) {
+  .protocol-body {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.protocol-sub {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.protocol-list {
+  display: grid;
+  gap: 8px;
+}
+
+.protocol-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.protocol-item.done {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.cooldown-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.cooldown-li {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+/* Tempo & Home Tip */
+.tempo-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+.ex-home-tip {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: #93c5fd;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+/* Animated SVG Form Box */
+.motion-box {
+  background: #0d1118;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.motion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.motion-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.motion-title {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.motion-svg {
+  width: 100%;
+  height: auto;
+  max-height: 170px;
+  display: block;
+}
+
+/* Keyframes for SVG Demos */
+@keyframes animHinge {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-95deg); }
+}
+.anim-hinge { animation: animHinge 2.4s ease-in-out infinite; }
+
+@keyframes animKickback {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(85deg); }
+}
+.anim-kickback { animation: animKickback 2.2s ease-in-out infinite; }
+
+@keyframes animPressUp {
+  0%, 100% { transform: translateY(16px); }
+  50% { transform: translateY(-10px); }
+}
+.anim-press-up { animation: animPressUp 2.2s ease-in-out infinite; }
+
+@keyframes animShrug {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.anim-shrug { animation: animShrug 2.2s ease-in-out infinite; }
+
+@keyframes animRow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+.anim-row { animation: animRow 2.2s ease-in-out infinite; }
+
+@keyframes animPullover {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-68deg); }
+}
+.anim-pullover { animation: animPullover 2.6s ease-in-out infinite; }
+
+@keyframes animCurl {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-115deg); }
+}
+.anim-curl { animation: animCurl 2.3s ease-in-out infinite; }
+
+@keyframes animWrist {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-30deg); }
+}
+.anim-wrist { animation: animWrist 2s ease-in-out infinite; }
+
+@keyframes animSquat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(20px); }
+}
+.anim-squat { animation: animSquat 2.5s ease-in-out infinite; }
+
+@keyframes animHingeTorso {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(58deg); }
+}
+.anim-hinge-torso { animation: animHingeTorso 2.6s ease-in-out infinite; }
+
+@keyframes animBridge {
+  0%, 100% { transform: translateY(10px); }
+  50% { transform: translateY(-10px); }
+}
+.anim-bridge { animation: animBridge 2.2s ease-in-out infinite; }
+
+@keyframes animCalf {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.anim-calf { animation: animCalf 2s ease-in-out infinite; }
+
+@keyframes animRaiseL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(75deg); }
+}
+.anim-raise-l { animation: animRaiseL 2.3s ease-in-out infinite; }
+
+@keyframes animRaiseR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-75deg); }
+}
+.anim-raise-r { animation: animRaiseR 2.3s ease-in-out infinite; }
+
+@keyframes animCrunch {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(28deg); }
+}
+.anim-crunch { animation: animCrunch 2.2s ease-in-out infinite; }
+
+@keyframes animExtend {
+  0%, 100% { opacity: 0.35; transform: scaleX(0.85); }
+  50% { opacity: 1; transform: scaleX(1.04); }
+}
+.anim-extend { transform-origin: center; animation: animExtend 2.4s ease-in-out infinite; }

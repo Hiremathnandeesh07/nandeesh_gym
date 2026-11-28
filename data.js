@@ -6,7 +6,18 @@ const SPLITS = {
     title: "Chest & Triceps",
     shortLabel: "Chest/Tri",
     badge: "Push • Dumbbells & Floor",
-    note: "Home-friendly chest & triceps session. No bench required — use the floor for pressing and flyes.",
+    note: "Home-friendly chest & triceps session. No bench required — use the floor or a yoga mat.",
+    warmup: [
+      "30s Arm Circles (forward & backward)",
+      "10 Scapular Push-ups (warm up shoulders)",
+      "10 Slow Bodyweight Push-ups or Wall Push-ups",
+      "30s Band/Towel Chest Opener Stretch"
+    ],
+    cooldown: [
+      "30s/side Doorway Chest Stretch",
+      "30s/arm Overhead Triceps Stretch",
+      "60s Slow Nasal Breathing"
+    ],
     sections: [
       {
         id: "chest",
@@ -28,8 +39,10 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "2-1-2",
                 restSec: 60,
                 cue: "Keep a slight bend in elbows and scoop dumbbells upward from hip level to upper chest height.",
+                homeTip: "Use lighter dumbbells so your front delts don't take over.",
                 video: "assets/videos/low-to-high-fly.mp4",
                 poster: "assets/posters/low-to-high-fly.png"
               },
@@ -39,11 +52,12 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "4",
                 defaultReps: "12-16",
+                tempo: "3-1-1",
                 restSec: 90,
                 cue: "Tuck elbows at ~45°, pause lightly when triceps touch the floor, then drive up.",
+                homeTip: "Bend knees with feet flat on the floor for lower-back stability.",
                 video: "assets/videos/floor-press.mp4",
-                poster: "assets/posters/floor-press.png",
-                image: "assets/images/ex-floor-press.jpg"
+                poster: "assets/posters/floor-press.png"
               }
             ]
           },
@@ -56,8 +70,10 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "3-1-1",
                 restSec: 75,
                 cue: "Press dumbbells firmly together throughout the entire rep to keep constant tension on the inner/mid chest.",
+                homeTip: "Works great on the floor — actively crush the dumbbells inward.",
                 video: "assets/videos/squeeze-press.mp4",
                 poster: "assets/posters/squeeze-press.png"
               },
@@ -67,8 +83,10 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "3-1-2",
                 restSec: 60,
                 cue: "Lower arms in a wide arc until upper arms gently touch the floor — protects your shoulders while stretching the pecs.",
+                homeTip: "The floor acts as a built-in safety stop so you don't over-stretch.",
                 video: "assets/videos/floor-fly.mp4",
                 poster: "assets/posters/floor-fly.png"
               }
@@ -83,8 +101,10 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "2-1-2",
                 restSec: 60,
                 cue: "Start with dumbbells at shoulder height and arc downward across your lower chest, squeezing at the bottom.",
+                homeTip: "Lean torso slightly forward (~15°) for a better line of pull.",
                 video: "assets/videos/high-to-low-fly.mp4",
                 poster: "assets/posters/high-to-low-fly.png"
               },
@@ -94,8 +114,10 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "3-1-2",
                 restSec: 75,
                 cue: "Hold one dumbbell with both hands overhead, lower slowly behind your head with soft elbows, and pull back over your chest.",
+                homeTip: "Can be done lying on the floor or with upper back across a sturdy bed/couch.",
                 video: "assets/videos/pullover.mp4",
                 poster: "assets/posters/pullover.png"
               }
@@ -110,7 +132,7 @@ const SPLITS = {
         anatomy: [
           {
             src: "assets/images/anatomy-triceps.jpg",
-            caption: "Triceps heads: Long, Lateral & Medial (70% of arm size)"
+            caption: "Triceps heads: Long, Lateral & Medial"
           }
         ],
         groups: [
@@ -123,9 +145,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-14",
+                tempo: "3-1-1",
                 restSec: 60,
                 cue: "Lie on the floor, keep upper arms vertical, and bend only at the elbows to lower dumbbells beside your ears.",
-                image: "assets/images/ex-skull-crushers.jpg"
+                homeTip: "Angle upper arms slightly back (~10°) for an extra long-head stretch.",
+                motion: "skullCrusher"
               }
             ]
           },
@@ -138,8 +162,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15 / arm",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Hinge forward with a flat back, lock your upper arm parallel to your torso, and extend your forearm fully."
+                cue: "Hinge forward with a flat back, lock your upper arm parallel to your torso, and extend your forearm fully.",
+                homeTip: "Brace your non-working hand on a chair or your knee.",
+                motion: "kickback"
               }
             ]
           },
@@ -152,8 +179,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-14",
+                tempo: "3-1-1",
                 restSec: 75,
-                cue: "Keep palms facing each other and elbows tucked close to your ribs to emphasize the triceps."
+                cue: "Keep palms facing each other and elbows tucked close to your ribs to emphasize the triceps.",
+                homeTip: "Great finisher after chest presses using the same dumbbells.",
+                motion: "closeGripPress"
               }
             ]
           }
@@ -167,6 +197,17 @@ const SPLITS = {
     shortLabel: "Back/Bi",
     badge: "Pull • Dumbbells & Bodyweight",
     note: "Build back thickness, bicep peak & brachialis, plus forearm grip strength at home.",
+    warmup: [
+      "30s Cat-Cow Spine Mobility",
+      "10 Band/Towel Pull-aparts or Y-T-W Raises",
+      "10 Bodyweight Good Mornings",
+      "20s Wrist Circles & Forearm Stretch"
+    ],
+    cooldown: [
+      "30s Child's Pose (Lat Stretch)",
+      "30s/arm Wall Bicep Stretch",
+      "30s/side Wrist Flexor & Extensor Stretch"
+    ],
     sections: [
       {
         id: "back",
@@ -188,8 +229,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "15-20",
+                tempo: "2-2-2",
                 restSec: 60,
-                cue: "Pull shoulders straight up toward your ears, pause 1 second at the top, and lower with control."
+                cue: "Pull shoulders straight up toward your ears, pause 1-2 seconds at the top, and lower with control.",
+                homeTip: "If your dumbbells feel light, hold the top squeeze for 2 full seconds.",
+                motion: "shrugs"
               }
             ]
           },
@@ -202,9 +246,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12 / arm",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "Brace your free hand on a sturdy chair, couch, or knee. Pull the dumbbell toward your hip and squeeze your shoulder blade.",
-                image: "assets/images/ex-single-arm-row.jpg"
+                cue: "Brace your free hand on a sturdy chair or knee. Pull the dumbbell up and squeeze your shoulder blade.",
+                homeTip: "Flare elbow slightly (~45°) to emphasize rhomboids & mid-back.",
+                motion: "row"
               }
             ]
           },
@@ -217,9 +263,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12 / arm",
+                tempo: "2-1-3",
                 restSec: 60,
                 cue: "Sweep your elbow back toward your hip pocket rather than straight up to target the lats.",
-                image: "assets/images/ex-single-arm-row.jpg"
+                homeTip: "Let your shoulder blade stretch down slightly at the bottom of each rep.",
+                motion: "row"
               },
               {
                 id: "lying-dumbbell-pullover-back",
@@ -227,8 +275,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "3-1-2",
                 restSec: 60,
-                cue: "Initiate the pull from your lats and armpits rather than your triceps."
+                cue: "Initiate the pull from your lats and armpits rather than your triceps.",
+                homeTip: "Keep your lower back pressed gently into the mat.",
+                motion: "pullover"
               }
             ]
           },
@@ -241,9 +292,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "10-12 / side",
+                tempo: "2-2-2",
                 restSec: 45,
                 cue: "Extend opposite arm and leg slowly while keeping hips level and lower back neutral.",
-                image: "assets/images/ex-bird-dogs.jpg"
+                homeTip: "Imagine balancing a glass of water on your lower back.",
+                motion: "birdDog"
               },
               {
                 id: "modified-side-planks",
@@ -251,8 +304,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "30-45s / side",
+                tempo: "Isometric",
                 restSec: 45,
-                cue: "Stack knees or feet, lift hips into a straight line, and brace your core without sagging."
+                cue: "Stack knees or feet, lift hips into a straight line, and brace your core without sagging.",
+                homeTip: "Start from knees bent (modified) and progress to straight legs.",
+                motion: "plank"
               },
               {
                 id: "gentle-abdominal-bracing",
@@ -260,8 +316,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "10 × 10s holds",
+                tempo: "10s hold",
                 restSec: 30,
-                cue: "Lie on your back with knees bent, gently draw your ribs down and brace your core while breathing steadily."
+                cue: "Lie on your back with knees bent, gently draw your ribs down and brace your core while breathing steadily.",
+                homeTip: "Focus on 360° core tension, not sucking your stomach in.",
+                motion: "crunch"
               }
             ]
           }
@@ -287,8 +346,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12 / arm",
+                tempo: "2-1-3",
                 restSec: 60,
-                cue: "Sit and brace your elbow against your inner thigh; curl slowly without swinging."
+                cue: "Sit on a chair/bed, brace your elbow against your inner thigh, and curl slowly without swinging.",
+                homeTip: "Twist your pinky slightly up at the top for maximum peak contraction.",
+                motion: "bicepCurl"
               },
               {
                 id: "alternating-dumbbell-curls",
@@ -296,8 +358,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12 / arm",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "Supinate (turn pinky up) as you curl, keeping elbows pinned by your sides."
+                cue: "Supinate (turn palm up) as you curl, keeping elbows pinned by your sides.",
+                homeTip: "Stand with your back lightly against a wall to eliminate body swing.",
+                motion: "bicepCurl"
               },
               {
                 id: "dumbbell-drag-curls",
@@ -305,8 +370,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12",
+                tempo: "2-1-3",
                 restSec: 60,
-                cue: "Pull elbows backward as you drag the dumbbells up along your torso."
+                cue: "Pull elbows backward as you drag the dumbbells up along your torso.",
+                homeTip: "Great way to overload the long head with moderate dumbbell weight.",
+                motion: "bicepCurl"
               }
             ]
           },
@@ -319,8 +387,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "Angle your arms slightly outward (~30–45° from your torso) and curl to hit the inner/short head."
+                cue: "Angle your arms slightly outward (~30–45° from your torso) and curl to hit the inner/short head.",
+                homeTip: "Keep shoulders relaxed and down away from your ears.",
+                motion: "bicepCurl"
               }
             ]
           },
@@ -333,8 +404,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "Use a neutral (palms-facing-each-other) grip throughout the rep."
+                cue: "Use a neutral (palms-facing-each-other) grip throughout the rep.",
+                homeTip: "You can usually go slightly heavier on hammer curls than standard curls.",
+                motion: "hammerCurl"
               },
               {
                 id: "dumbbell-reverse-curls",
@@ -342,8 +416,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "Hold dumbbells with palms facing down (overhand) and curl smoothly."
+                cue: "Hold dumbbells with palms facing down (overhand) and curl smoothly.",
+                homeTip: "Use lighter weight to keep wrists straight and strong.",
+                motion: "hammerCurl"
               },
               {
                 id: "cross-body-hammer-curls",
@@ -351,8 +428,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12 / arm",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "Curl each dumbbell diagonally across your chest toward the opposite shoulder."
+                cue: "Curl each dumbbell diagonally across your chest toward the opposite shoulder.",
+                homeTip: "Keep your torso still — don't twist with the weight.",
+                motion: "hammerCurl"
               }
             ]
           }
@@ -378,8 +458,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "15-20",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Rest forearms on your thighs palms-up and curl the dumbbells using only your wrists."
+                cue: "Rest forearms on your thighs palms-up and curl the dumbbells using only your wrists.",
+                homeTip: "Let the dumbbell roll slightly toward your fingertips at the bottom.",
+                motion: "wristCurl"
               },
               {
                 id: "farmers-carry",
@@ -387,8 +470,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "30-45s walk",
+                tempo: "Steady",
                 restSec: 60,
-                cue: "Hold heavy dumbbells at your sides, stand tall with shoulders packed, and walk steadily."
+                cue: "Hold heavy dumbbells at your sides, stand tall with shoulders packed, and walk steadily.",
+                homeTip: "Walk laps in your hallway or march in place if space is tight.",
+                motion: "shrugs"
               }
             ]
           },
@@ -401,8 +487,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "15-20",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Rest forearms on thighs palms-down and lift the backs of your hands up."
+                cue: "Rest forearms on thighs palms-down and lift the backs of your hands up.",
+                homeTip: "Use light weight — extensors fatigue fast.",
+                motion: "wristCurl"
               }
             ]
           },
@@ -415,8 +504,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Neutral grip builds both the brachialis and brachioradialis."
+                cue: "Neutral grip builds both the brachialis and brachioradialis.",
+                homeTip: "Squeeze the dumbbell handle tightly on every rep.",
+                motion: "hammerCurl"
               }
             ]
           }
@@ -430,6 +522,17 @@ const SPLITS = {
     shortLabel: "Legs/Shld",
     badge: "Lower + Delts + Core",
     note: "Complete lower-body, 3D shoulder, and core session using dumbbells and bodyweight.",
+    warmup: [
+      "10 Bodyweight Squats (slow tempo)",
+      "10/side Hip Circles & Leg Swings",
+      "10/side Shoulder Pass-throughs / Arm Circles",
+      "20s Dead Bug or Cat-Cow Core Activation"
+    ],
+    cooldown: [
+      "30s/leg Standing Quad Stretch",
+      "30s/leg Seated or Standing Hamstring Stretch",
+      "30s/side Shoulder Cross-Body Stretch"
+    ],
     sections: [
       {
         id: "legs",
@@ -442,7 +545,7 @@ const SPLITS = {
           },
           {
             src: "assets/images/anatomy-legs-back.jpg",
-            caption: "Back leg anatomy: Hamstrings, Adductors & Calves"
+            caption: "Back leg anatomy: Glutes, Hamstrings, Adductors & Calves"
           }
         ],
         groups: [
@@ -455,8 +558,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "4",
                 defaultReps: "12-15",
+                tempo: "3-1-1",
                 restSec: 90,
-                cue: "Hold one dumbbell vertically at your chest, keep torso upright, and sit deep between your knees."
+                cue: "Hold one dumbbell vertically at your chest, keep torso upright, and sit deep between your knees.",
+                homeTip: "Elevate heels slightly on a folded mat/book if ankle mobility is tight.",
+                motion: "squat"
               },
               {
                 id: "dumbbell-reverse-lunges-quads",
@@ -464,8 +570,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12 / leg",
+                tempo: "2-1-1",
                 restSec: 75,
-                cue: "Step back softly, drop back knee toward the floor, and drive up through your front heel."
+                cue: "Step back softly, drop back knee toward the floor, and drive up through your front heel.",
+                homeTip: "Easier on the knees than forward lunges and needs very little floor space.",
+                motion: "lunge"
               },
               {
                 id: "dumbbell-split-squats",
@@ -473,8 +582,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12 / leg",
+                tempo: "3-1-1",
                 restSec: 75,
-                cue: "Stay in a staggered stance and lower straight down with your front shin slightly forward."
+                cue: "Stay in a staggered stance and lower straight down with your front shin slightly forward.",
+                homeTip: "Hold a wall/chair with one hand if balance limits your leg drive.",
+                motion: "lunge"
               }
             ]
           },
@@ -487,8 +599,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "4",
                 defaultReps: "10-12",
+                tempo: "3-1-1",
                 restSec: 90,
-                cue: "Push hips straight back with a flat back and soft knees until you feel a deep hamstring stretch."
+                cue: "Push hips straight back with a flat back and soft knees until you feel a deep hamstring stretch.",
+                homeTip: "Stop lowering as soon as your hips stop moving backward.",
+                motion: "rdl"
               },
               {
                 id: "single-leg-rdl",
@@ -496,8 +611,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10 / leg",
+                tempo: "3-1-1",
                 restSec: 60,
-                cue: "Hinge on one leg while the back leg extends straight behind you for balance."
+                cue: "Hinge on one leg while the back leg extends straight behind you for balance.",
+                homeTip: "Use a B-stance (kickstand back toe) if single-leg balance is tricky.",
+                motion: "rdl"
               },
               {
                 id: "standing-hamstring-curl",
@@ -505,8 +623,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15 / leg",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "Hold a wall for balance, pinch a light dumbbell between your feet or ankle, and curl heel to glute."
+                cue: "Hold a wall for balance, pinch a light dumbbell between your feet or ankle, and curl heel to glute.",
+                homeTip: "Alternatively, perform sliding floor hamstring curls using socks on a smooth floor.",
+                motion: "lunge"
               }
             ]
           },
@@ -519,8 +640,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "3-1-1",
                 restSec: 75,
-                cue: "Take a wide stance with toes pointed out ~45° and hold a dumbbell between your legs."
+                cue: "Take a wide stance with toes pointed out ~45° and hold a dumbbell between your legs.",
+                homeTip: "Keep your knees tracking in line with your toes.",
+                motion: "squat"
               },
               {
                 id: "dumbbell-lateral-lunges",
@@ -528,8 +652,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12 / side",
+                tempo: "2-1-1",
                 restSec: 60,
-                cue: "Step wide to the side, sit back into that hip while keeping the trailing leg straight."
+                cue: "Step wide to the side, sit back into that hip while keeping the trailing leg straight.",
+                homeTip: "Great for hip mobility as well as inner-thigh strength.",
+                motion: "lunge"
               },
               {
                 id: "wide-stance-goblet-squats",
@@ -537,8 +664,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "3-1-1",
                 restSec: 75,
-                cue: "Keep chest proud and push knees out over toes as you descend."
+                cue: "Keep chest proud and push knees out over toes as you descend.",
+                homeTip: "Pause 1 second at the bottom to maximize adductor recruitment.",
+                motion: "squat"
               }
             ]
           },
@@ -551,8 +681,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "15-20",
+                tempo: "2-2-2",
                 restSec: 60,
-                cue: "Rest a dumbbell across your hips, drive through heels, and squeeze glutes at the top."
+                cue: "Rest a dumbbell across your hips, drive through heels, and squeeze glutes at the top.",
+                homeTip: "Place a folded towel under the dumbbell for hip comfort.",
+                motion: "gluteBridge"
               },
               {
                 id: "dumbbell-reverse-lunges-glutes",
@@ -560,8 +693,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "10-12 / leg",
+                tempo: "2-1-1",
                 restSec: 60,
-                cue: "Take a slightly longer step back and lean torso slightly forward to load the glutes."
+                cue: "Take a slightly longer step back and lean torso slightly forward to load the glutes.",
+                homeTip: "Keep weight in your front heel.",
+                motion: "lunge"
               },
               {
                 id: "dumbbell-frog-pumps",
@@ -569,8 +705,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "20",
+                tempo: "1-1-1",
                 restSec: 45,
-                cue: "Press soles of feet together, knees wide, dumbbell on hips, and pulse hips up."
+                cue: "Press soles of feet together, knees wide, dumbbell on hips, and pulse hips up.",
+                homeTip: "Tuck chin slightly toward chest to keep lower back neutral.",
+                motion: "gluteBridge"
               }
             ]
           },
@@ -583,8 +722,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "4",
                 defaultReps: "15-20",
+                tempo: "2-2-2",
                 restSec: 45,
-                cue: "Rise high onto the balls of your feet, pause 1 second at the top, and lower slowly."
+                cue: "Rise high onto the balls of your feet, pause 1-2 seconds at the top, and lower slowly.",
+                homeTip: "Stand on a thick book or step edge for a deeper stretch.",
+                motion: "calfTibialis"
               },
               {
                 id: "single-leg-calf-raises",
@@ -592,8 +734,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15 / leg",
+                tempo: "2-2-2",
                 restSec: 45,
-                cue: "Hold a dumbbell in one hand and steady yourself on a wall with the other."
+                cue: "Hold a dumbbell in one hand and steady yourself on a wall with the other.",
+                homeTip: "Doubles the load without needing heavier dumbbells.",
+                motion: "calfTibialis"
               }
             ]
           },
@@ -606,8 +751,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "15-20",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Lean your upper back against a wall with feet ~1.5 ft out and pull toes up toward your shins."
+                cue: "Lean your upper back against a wall with feet ~1.5 ft out and pull toes up toward your shins.",
+                homeTip: "Walk feet further from the wall to make it harder.",
+                motion: "calfTibialis"
               },
               {
                 id: "seated-tibialis-raises",
@@ -615,8 +763,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "15-20",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Sit on a chair/bed edge, heels planted, and flex toes upward against a light dumbbell or bodyweight."
+                cue: "Sit on a chair/bed edge, heels planted, and flex toes upward.",
+                homeTip: "Rest a light dumbbell across your toes for extra resistance.",
+                motion: "calfTibialis"
               }
             ]
           }
@@ -642,8 +793,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "Raise dumbbells to eye level with straight/soft elbows; avoid swinging your torso."
+                cue: "Raise dumbbells to eye level with straight/soft elbows; avoid swinging your torso.",
+                homeTip: "Alternate arms if your lower back starts to arch.",
+                motion: "lateralRaise"
               },
               {
                 id: "dumbbell-shoulder-press",
@@ -651,8 +805,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "4",
                 defaultReps: "10-12",
+                tempo: "3-1-1",
                 restSec: 75,
-                cue: "Brace your core, keep ribs down, and press overhead until biceps frame your ears."
+                cue: "Brace your core, keep ribs down, and press overhead until biceps frame your ears.",
+                homeTip: "Can be done seated on a sturdy chair or standing (more core work).",
+                motion: "shoulderPress"
               }
             ]
           },
@@ -665,8 +822,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "4",
                 defaultReps: "12-15",
+                tempo: "2-1-3",
                 restSec: 60,
-                cue: "Lead with elbows slightly forward in the scapular plane up to shoulder height."
+                cue: "Lead with elbows slightly forward in the scapular plane up to shoulder height.",
+                homeTip: "Slow down the lowering phase (3s) to make lighter dumbbells feel heavy.",
+                motion: "lateralRaise"
               }
             ]
           },
@@ -679,8 +839,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "Hinge forward ~45–60° and row with elbows flared wide to hit the rear delts."
+                cue: "Hinge forward ~45–60° and row with elbows flared wide to hit the rear delts.",
+                homeTip: "Keep your neck neutral — look at the floor a few feet ahead.",
+                motion: "row"
               },
               {
                 id: "bent-over-reverse-fly",
@@ -688,8 +851,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "2-1-2",
                 restSec: 60,
-                cue: "With a flat back, sweep light dumbbells out to the sides in a wide arc."
+                cue: "With a flat back, sweep light dumbbells out to the sides in a wide arc.",
+                homeTip: "Rest your forehead on the back of a chair for extra stability.",
+                motion: "lateralRaise"
               }
             ]
           }
@@ -715,8 +881,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "15",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Hold a dumbbell on your upper chest and curl your ribcage toward your pelvis."
+                cue: "Hold a dumbbell on your upper chest and curl your ribcage toward your pelvis.",
+                homeTip: "Exhale sharply at the top of every crunch.",
+                motion: "crunch"
               },
               {
                 id: "reverse-crunch",
@@ -724,8 +893,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "15",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Lift your hips slightly off the floor by curling your knees toward your chest."
+                cue: "Lift your hips slightly off the floor by curling your knees toward your chest.",
+                homeTip: "Lower hips slowly without letting your lower back arch off the mat.",
+                motion: "crunch"
               },
               {
                 id: "dumbbell-toe-reach-crunch",
@@ -733,8 +905,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Legs vertical, press a light dumbbell straight up toward your toes."
+                cue: "Legs vertical, press a light dumbbell straight up toward your toes.",
+                homeTip: "Keep knees slightly soft if hamstrings are tight.",
+                motion: "crunch"
               }
             ]
           },
@@ -747,8 +922,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "12-15 / side",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "Hold one dumbbell at a time, bend cleanly to the side, and pull back upright using your obliques."
+                cue: "Hold one dumbbell at a time, bend cleanly to the side, and pull back upright using your obliques.",
+                homeTip: "Avoid leaning forward or backward — move strictly side-to-side.",
+                motion: "shrugs"
               },
               {
                 id: "dumbbell-russian-twists",
@@ -756,8 +934,11 @@ const SPLITS = {
                 equipment: "Dumbbell",
                 defaultSets: "3",
                 defaultReps: "20 total",
+                tempo: "Controlled",
                 restSec: 45,
-                cue: "Lean back slightly with a tall spine and rotate your torso from side to side."
+                cue: "Lean back slightly with a tall spine and rotate your torso from side to side.",
+                homeTip: "Keep heels on the floor if your hip flexors take over.",
+                motion: "crunch"
               },
               {
                 id: "side-plank-hip-dips",
@@ -765,8 +946,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "12 / side",
+                tempo: "2-1-2",
                 restSec: 45,
-                cue: "From a forearm side plank, tap your hip lightly toward the floor and drive back up."
+                cue: "From a forearm side plank, tap your hip lightly toward the floor and drive back up.",
+                homeTip: "Use a folded yoga mat under your forearm.",
+                motion: "plank"
               }
             ]
           },
@@ -779,8 +963,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "10-12 / side",
+                tempo: "3-1-2",
                 restSec: 45,
-                cue: "Keep your lower back pressed flat against the floor while extending opposite arm and leg."
+                cue: "Keep your lower back pressed flat against the floor while extending opposite arm and leg.",
+                homeTip: "Only lower your leg as far as your lower back stays glued to the floor.",
+                motion: "birdDog"
               },
               {
                 id: "forearm-plank",
@@ -788,8 +975,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "45-60s",
+                tempo: "Isometric",
                 restSec: 45,
-                cue: "Squeeze glutes and quads, keep shoulders over elbows, and breathe steadily."
+                cue: "Squeeze glutes and quads, keep shoulders over elbows, and breathe steadily.",
+                homeTip: "Focus on quality tension rather than holding with sagging hips.",
+                motion: "plank"
               },
               {
                 id: "core-bird-dogs",
@@ -797,8 +987,11 @@ const SPLITS = {
                 equipment: "Bodyweight",
                 defaultSets: "3",
                 defaultReps: "10-12 / side",
+                tempo: "2-2-2",
                 restSec: 45,
-                cue: "Move slowly with zero lower-back arch; pause 1 second at full extension."
+                cue: "Move slowly with zero lower-back arch; pause 1 second at full extension.",
+                homeTip: "Great spine-friendly finisher.",
+                motion: "birdDog"
               }
             ]
           }
