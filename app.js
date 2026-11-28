@@ -1,11 +1,12 @@
 (() => {
   const STORAGE_KEY = "home_iron_state_v1";
-  const CACHE_NAME = "home-iron-v3";
+  const CACHE_NAME = "home-iron-v4";
   const WEIGHT_PRESETS = ["BW", "5 kg", "7.5 kg", "10 kg", "12.5 kg", "15 kg", "20 kg"];
 
   const defaultState = {
     week: 1,
     day: getTodayKey(),
+    theme: "dark",
     completed: {}, // { "w1-mon-exId": true }
     logs: {},      // { "w1-mon-exId": { weight: "10 kg", sets: "3", reps: "12" } }
     warmups: {},   // { "w1-mon-wu-0": true }
@@ -26,6 +27,7 @@
   const workoutContentEl = document.getElementById("workoutContent");
   const searchInputEl = document.getElementById("searchInput");
   const weekBtns = document.querySelectorAll(".week-btn");
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
   const wakeLockBtn = document.getElementById("wakeLockBtn");
   const installBtn = document.getElementById("installBtn");
 
@@ -559,9 +561,9 @@
   // Wake Lock API
   async function requestWakeLock() {
     if (!("wakeLock" in navigator)) {
-      wakeLockBtn.textContent = "☀️ Unsupported";
+      wakeLockBtn.textContent = "🔆 Unsupported";
       setTimeout(() => {
-        wakeLockBtn.textContent = "☀️ Screen";
+        wakeLockBtn.textContent = "🔆 Screen";
       }, 1800);
       return;
     }
@@ -594,8 +596,31 @@
   function updateWakeBtn(active) {
     wakeLockBtn.classList.toggle("active", active);
     wakeLockBtn.setAttribute("aria-pressed", active ? "true" : "false");
-    wakeLockBtn.textContent = active ? "☀️ Awake On" : "☀️ Screen";
+    wakeLockBtn.textContent = active ? "🔆 Awake On" : "🔆 Screen";
   }
+
+  // Sunlight / Light Mode Theme
+  function applyTheme(theme) {
+    const isLight = theme === "light";
+    if (isLight) {
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f4f6f9" : "#0b0e14");
+    if (themeToggleBtn) {
+      themeToggleBtn.classList.toggle("active", isLight);
+      themeToggleBtn.setAttribute("aria-pressed", isLight ? "true" : "false");
+      themeToggleBtn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+    }
+  }
+
+  themeToggleBtn?.addEventListener("click", () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    saveState();
+    applyTheme(state.theme);
+  });
 
   wakeLockBtn.addEventListener("click", () => {
     if (wakeLockWanted) {
@@ -880,6 +905,7 @@
       .replace(/"/g, "&quot;");
   }
 
+  applyTheme(state.theme);
   updateTimerDisplay();
   render();
 })();
